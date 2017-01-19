@@ -36,7 +36,6 @@ By default stores will cache up to 100 items for 24 hours using an expireAfterAc
 ```java
 ParsingStoreBuilder.<BufferedSource,RedditData>builder()
                 .fetcher(this::fetcher)
-                .persister(persister)
                 .parser(GsonParserFactory.createSourceParser(provideGson(),RedditData.class))
                 .memory(CacheBuilder.newBuilder()
                         .maximumSize(1)
@@ -62,5 +61,44 @@ public class SampleStore extends RealStore<String> {
     }
 }
 ```
+
+***Disk Caching with SourcePersister
+If you want to enable disk caching the easiest way is to use the Source Persister by adding    
+ compile 'com.nytimes.android:filesystem:VERSION' to your build.gradle
+
+A source persister can persist something that is a `BufferedSource`.  Most easily you can get a `BufferedSource` from Okhttp `Response` or Retrofit `ResponseBody`
+Once you have a `fetcher that returns a `BufferedSource` you can make a Source Persister
+        Persister<BufferedSource> bufferedSourcePersister = SourcePersisterFactory.create(getApplicationContext().getCacheDir());
+
+Ideally the `SourcePersister` would be shared among many stores
+```java 
+StoreBuilder.<BufferedSource>builder()
+                .fetcher(this::fetcher)
+                .persister(persister)
+                .open();
+```
+
+Most use cases will want to parser the data into a pojo rather than returning a `BufferedSource` middleware parsers work perfectly with the SourcePersister
+```java
+ParsingStoreBuilder.<BufferedSource,RedditData>builder()
+                .fetcher(this::fetcher)
+                .persister(persister)
+**                .parser(MoshiParserFactory.createSourceParser(new Moshi.Builder().build(),RedditData.class))**
+                .open();
+```
+
+```java
+ParsingStoreBuilder.<BufferedSource,RedditData>builder()
+                .fetcher(this::fetcher)
+                .persister(persister)
+                .parser(JacksonParserFactory.createSourceParser(new ObjectMapper(),RedditData.class))
+                .open();
+```
+
+
+
+
+
+
 
 
