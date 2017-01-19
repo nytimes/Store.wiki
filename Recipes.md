@@ -62,12 +62,12 @@ public class SampleStore extends RealStore<String> {
 }
 ```
 
-***Disk Caching with SourcePersister
+###Disk Caching with SourcePersister
 If you want to enable disk caching the easiest way is to use the Source Persister by adding    
  compile 'com.nytimes.android:filesystem:VERSION' to your build.gradle
 
 A source persister can persist something that is a `BufferedSource`.  Most easily you can get a `BufferedSource` from Okhttp `Response` or Retrofit `ResponseBody`
-Once you have a `fetcher that returns a `BufferedSource` you can make a Source Persister
+Once you have a `fetcher` that returns a `BufferedSource` you can make a Source Persister
         Persister<BufferedSource> bufferedSourcePersister = SourcePersisterFactory.create(getApplicationContext().getCacheDir());
 
 Ideally the `SourcePersister` would be shared among many stores
