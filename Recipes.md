@@ -83,7 +83,7 @@ Most use cases will want to parser the data into a pojo rather than returning a 
 ParsingStoreBuilder.<BufferedSource,RedditData>builder()
                 .fetcher(this::fetcher)
                 .persister(persister)
-**                .parser(MoshiParserFactory.createSourceParser(new Moshi.Builder().build(),RedditData.class))**
+                .parser(MoshiParserFactory.createSourceParser(new Moshi.Builder().build(),RedditData.class))
                 .open();
 ```
 
@@ -95,7 +95,13 @@ ParsingStoreBuilder.<BufferedSource,RedditData>builder()
                 .open();
 ```
 
-
+```java
+ParsingStoreBuilder.<BufferedSource,RedditData>builder()
+                .fetcher(this::fetcher)
+                .persister(persister)
+                .parser(GsonParserFactory.createSourceParser(new Gson(),RedditData.class))
+                .open();
+```
 
 
 
