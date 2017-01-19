@@ -98,19 +98,12 @@ ParsingStoreBuilder.<BufferedSource,RedditData>builder()
 ```
 
 ```java
-ParsingStoreBuilder.<BufferedSource,RedditData>builder()
-                .fetcher(this::fetcher)
-                .persister(persister)
                 .parser(JacksonParserFactory.createSourceParser(new ObjectMapper(),RedditData.class))
-                .open();
+
 ```
 
 ```java
-ParsingStoreBuilder.<BufferedSource,RedditData>builder()
-                .fetcher(this::fetcher)
-                .persister(persister)
                 .parser(GsonParserFactory.createSourceParser(new Gson(),RedditData.class))
-                .open();
 ```
 
 
