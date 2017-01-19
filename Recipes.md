@@ -31,3 +31,16 @@ Store<List<Article>> Store = ParsingStoreBuilder.<BufferedSource, List<Article>>
                 .open();
 ```
 
+###Custom Memory Caching Policy
+By default stores will cache up to 100 items for 24 hours using an expireAfterAccess policy.  You can pass in your own `Cache` instance to override the duration and type of caching policy.  The below example will cache 1 item forever allowing you to keep the memory footprint of the store lower
+```java
+ParsingStoreBuilder.<BufferedSource,RedditData>builder()
+                .fetcher(this::fetcher)
+                .persister(persister)
+                .parser(GsonParserFactory.createSourceParser(provideGson(),RedditData.class))
+                .memory(CacheBuilder.newBuilder()
+                        .maximumSize(1)
+                        .expireAfterWrite(Long.MAX_VALUE, TimeUnit.SECONDS)
+                        .build())
+                .open();
+```
