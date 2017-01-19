@@ -1,0 +1,1 @@
+Welcome to Store Wiki, here you will find recipes for common use cases
