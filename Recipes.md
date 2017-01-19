@@ -22,4 +22,12 @@ Sometimes you want to use a middleware parser to go from json to pojo and then u
                 .open();
 ```
 
+####Top Level JSON Array
+In some cases you may need to parse a top level JSONArray, in which case you can provide a TypeToken.
+```java
+Store<List<Article>> Store = ParsingStoreBuilder.<BufferedSource, List<Article>>builder()
+                .nonObservableFetcher(this::getResponse)
+                .parser(GsonParserFactory.createSourceParser(gson, new TypeToken<List<Article>>() {}))
+                .open();
+```
 
