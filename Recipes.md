@@ -44,3 +44,23 @@ ParsingStoreBuilder.<BufferedSource,RedditData>builder()
                         .build())
                 .open();
 ```
+
+###Subclassing Stores
+There are times when you'd like to build a store with a few additional helper methods. Subclassing stores is your best bet. Based on what you pass into the constructor will denote how store is configured
+
+```java
+public class SampleStore extends RealStore<String> {
+     public SampleParsingStore(Fetcher<String> fetcher, Persister<String> persister, Parser<String, String> parser) {
+        super(fetcher, persister, parser);
+    }
+
+    public SampleStore(Fetcher<String> fetcher, Persister<String> persister) {
+        super(fetcher, persister);
+    }
+    public SampleStore(Fetcher<String> fetcher) {
+        super(fetcher);
+    }
+}
+```
+
+
