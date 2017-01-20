@@ -11,13 +11,15 @@ store.get(barCode)
 
 ###Staying Subscribed for future emissions. 
 
-First calls get then rather than returning a single response, Stream will stay subscribed for future emissions to the Store
-     * NOTE: Stream will continue to get emissions for ANY barcode not just starting one. You can use filter operator to listen for subset of results. 
+    
 
 ```java
-store.stream(barCode)
+
+store.stream()
                 .subscribe()
 ```
+ * NOTE: Stream will continue to get emissions for ANY barcode. You can use filter operator to listen for subset of results. 
+
 
 #### MultiParser
 Sometimes you want to use a middleware parser to go from json to pojo and then use another parser to unwrap your data.
