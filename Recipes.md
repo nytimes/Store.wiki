@@ -8,6 +8,8 @@ store.get(barCode)
                 .distinct()
                 .subscribe()
 ```
+Note: If you omit the `distinct()` you will always received two values 
+
 
 ###Staying Subscribed for future emissions. 
 
