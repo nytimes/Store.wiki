@@ -22,6 +22,55 @@ store.stream()
 ```
  * NOTE: Stream will continue to get emissions for ANY barcode. You can use filter operator to listen for subset of results. 
 
+###Refresh when clear
+Sometimes you'd like to fetch new data anytime your store is cleared. A common use case is wanting to rerequest data from network anytime a user submits a different POST request. the public store method getRefreshing(key) allows you to call store.clear(key) anytime you want observable to repeat (hit the network again). Example usage:
+
+```java
+allNotesStore.getRefreshing(barCode)
+                .subscribe(observer);
+
+notesApi.submitNewNote(barcode);
+
+allNotesStore.clear(barcode); //when clear is called store will hit network again
+```
+
+### Refresh on Stale
+When using a Persister you may want to backfill your disk cache anytime the record is stale. To do this add an additional method to your `StoreBuilder` and implement `RecordProvider` or use our built in `RecordPersister`
+store = StoreBuilder.<BufferedSource>barcode()
+                .fetcher(fetcher)
+                .persister(persister)
+**              .refreshOnStale()**
+                .open();
+
+        Store<ArticleAsset, Integer> store = StoreBuilder.<ArticleAsset>barcode()
+                .fetcher(articleBarcode -> api.getAsset(articleBarcode.getKey(),articleBarcode.getType()))
+**              .persister(new RecordPersister(FileSystemFactory.create(context.getFilesDir()),5, TimeUnit.HOURS))**
+                .open();
+### Network on Stale
+When using a Persister you may want to hit the network before returning stale disk data. To do this add an additional method to your `StoreBuilder` and implement `RecordProvider` or use our built in `RecordPersister`
+store = StoreBuilder.<BufferedSource>barcode()
+                .fetcher(fetcher)
+                .persister(persister)
+**              .networkBeforeStale()**
+                .open();
+
+        Store<ArticleAsset, Integer> store = StoreBuilder.<ArticleAsset>barcode()
+                .fetcher(articleBarcode -> api.getAsset(articleBarcode.getKey(),articleBarcode.getType()))
+**              .persister(new RecordPersister(FileSystemFactory.create(context.getFilesDir()),5, TimeUnit.HOURS))**
+                .open();
+
+### Clearable disk cache
+If you'd like store.clear(key) to also clear your disk cache, have your Persister implement `Clearable`
+
+### FileSystem Path Resolver
+When using the FileSystemFactory you must supply a `PathResolver`.  The reason for a PathResolver to allow sharing of same FileSystem between multiple stores. 
+```java
+StoreBuilder.<BarCode, BufferedSource, BookResults>parsedWithKey()
+                .fetcher(barCode -> api.getBooks(barCode.getKey()))
+                .persister(FileSystemPersister.create(fileSystem, key ->"Book"+key.getType()+key.getKey()))
+                .parser(new GsonSourceParser<>(gson, BookResults.class))
+                .open();
+```
 
 #### MultiParser
 Sometimes you want to use a middleware parser to go from json to pojo and then use another parser to unwrap your data.
