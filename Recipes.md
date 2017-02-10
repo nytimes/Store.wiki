@@ -62,15 +62,7 @@ store = StoreBuilder.<BufferedSource>barcode()
 ### Clearable disk cache
 If you'd like store.clear(key) to also clear your disk cache, have your Persister implement `Clearable`
 
-### FileSystem Path Resolver
-When using the FileSystemFactory you must supply a `PathResolver`.  The reason for a PathResolver to allow sharing of same FileSystem between multiple stores. 
-```java
-StoreBuilder.<BarCode, BufferedSource, BookResults>parsedWithKey()
-                .fetcher(barCode -> api.getBooks(barCode.getKey()))
-                .persister(FileSystemPersister.create(fileSystem, key ->"Book"+key.getType()+key.getKey()))
-                .parser(new GsonSourceParser<>(gson, BookResults.class))
-                .open();
-```
+
 
 #### MultiParser
 Sometimes you want to use a middleware parser to go from json to pojo and then use another parser to unwrap your data.
@@ -111,21 +103,15 @@ ParsingStoreBuilder.<BufferedSource,RedditData>builder()
 There are times when you'd like to build a store with a few additional helper methods. Subclassing stores is your best bet. Based on what you pass into the constructor will denote how store is configured
 
 ```java
-public class SampleStore extends RealStore<String> {
-     public SampleParsingStore(Fetcher<String> fetcher, Persister<String> persister, Parser<String, String> parser) {
-        super(fetcher, persister, parser);
-    }
-
-    public SampleStore(Fetcher<String> fetcher, Persister<String> persister) {
+public class SampleStore extends RealStore<String, BarCode> {
+   @Inject
+   public SampleStore(Fetcher<String, BarCode> fetcher, Persister<String, BarCode> persister) {
         super(fetcher, persister);
-    }
-    public SampleStore(Fetcher<String> fetcher) {
-        super(fetcher);
     }
 }
 ```
 
-###Disk Caching with SourcePersister
+###Disk Caching with FileSystemPersister
 If you want to enable disk caching the easiest way is to use the Source Persister by adding    
  compile 'com.nytimes.android:filesystem:VERSION' to your build.gradle
 
@@ -138,18 +124,20 @@ if coming from an `inputStream`
 Okio.buffer(Okio.source(inputStream))
 ```
 
-Once you have a `fetcher` that returns a `BufferedSource` you can make a Source Persister
+Once you have a `fetcher` that returns a `BufferedSource` you can make a FileSystemPersister Persister
 ```java        
-Persister<BufferedSource> bufferedSourcePersister = SourcePersisterFactory.create(getApplicationContext().getCacheDir());
+Persister<BufferedSource, BarCode> persister = FileSystemPersister.create(fileSystem, key ->"Book"+key.getType()+key.getKey())
 ```
 
-Note: Ideally the `SourcePersister` would be shared among many stores
+When using the FileSystemFactory you must supply a `PathResolver`.  The reason for a PathResolver is to allow sharing of same `FileSystem` between multiple stores. 
+
 ```java 
 StoreBuilder.<BufferedSource>builder()
                 .fetcher(this::fetcher)
                 .persister(persister)
                 .open();
 ```
+
 
 Most use cases will want to parser the data into a pojo rather than returning a `BufferedSource` middleware parsers work perfectly with the SourcePersister
 ```java
