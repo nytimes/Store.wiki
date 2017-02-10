@@ -39,24 +39,24 @@ When using a Persister you may want to backfill your disk cache anytime the reco
 store = StoreBuilder.<BufferedSource>barcode()
                 .fetcher(fetcher)
                 .persister(persister)
-**              .refreshOnStale()**
+                .refreshOnStale()
                 .open();
 
         Store<ArticleAsset, Integer> store = StoreBuilder.<ArticleAsset>barcode()
                 .fetcher(articleBarcode -> api.getAsset(articleBarcode.getKey(),articleBarcode.getType()))
-**              .persister(new RecordPersister(FileSystemFactory.create(context.getFilesDir()),5, TimeUnit.HOURS))**
+              .persister(new RecordPersister(FileSystemFactory.create(context.getFilesDir()),5, TimeUnit.HOURS))
                 .open();
 ### Network on Stale
 When using a Persister you may want to hit the network before returning stale disk data. To do this add an additional method to your `StoreBuilder` and implement `RecordProvider` or use our built in `RecordPersister`
 store = StoreBuilder.<BufferedSource>barcode()
                 .fetcher(fetcher)
                 .persister(persister)
-**              .networkBeforeStale()**
+                .networkBeforeStale()
                 .open();
 
         Store<ArticleAsset, Integer> store = StoreBuilder.<ArticleAsset>barcode()
                 .fetcher(articleBarcode -> api.getAsset(articleBarcode.getKey(),articleBarcode.getType()))
-**              .persister(new RecordPersister(FileSystemFactory.create(context.getFilesDir()),5, TimeUnit.HOURS))**
+              .persister(new RecordPersister(FileSystemFactory.create(context.getFilesDir()),5, TimeUnit.HOURS))
                 .open();
 
 ### Clearable disk cache
