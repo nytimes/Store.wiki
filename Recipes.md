@@ -1,6 +1,20 @@
 Welcome to the Store Recipes!
 
-#### Cached then fresh data
+###Creating Stores
+There are 3 entry points in StoreBuilder which can be used to construct a store.  The differences in which one to use lie in whether you have your own Key Type and whether you will have a parser
+
+```java
+public final class StoreBuilder {
+    public static <Parsed> RealStoreBuilder<Parsed, Parsed, BarCode> barcode()
+
+    @Nonnull
+    public static <Key, Parsed> RealStoreBuilder<Parsed, Parsed, Key> key()
+
+    @Beta
+    @Nonnull
+    public static <Key, Raw, Parsed> RealStoreBuilder<Raw, Parsed, Key> parsedWithKey()
+
+### Cached then fresh data
 First call get and concat the result with fetch.  Next add a distinct operator which will only allow unique emissions.  If cache and network return same value or if the first get call actually needs to go to network, only 1 item will be emitted.
 ```java
 store.get(barCode)
