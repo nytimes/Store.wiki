@@ -1,6 +1,6 @@
 Welcome to the Store Recipes!
 
-###Creating Stores
+### Creating Stores
 There are 3 entry points in StoreBuilder which can be used to construct a store.  The differences in which one to use lie in whether you have your own Key Type and whether you will have a parser
 
 ```java
@@ -27,7 +27,7 @@ store.get(barCode)
 Note: If you omit the `distinct()` you will always received two values 
 
 
-###Staying Subscribed for future emissions. 
+### Staying Subscribed for future emissions. 
 
     
 
@@ -38,7 +38,7 @@ store.stream()
 ```
  * NOTE: Stream will continue to get emissions for ANY barcode. You can use filter operator to listen for subset of results. 
 
-###Refresh when clear
+### Refresh when clear
 Sometimes you'd like to fetch new data anytime your store is cleared. A common use case is wanting to rerequest data from network anytime a user submits a different POST request. the public store method getRefreshing(key) allows you to call store.clear(key) anytime you want observable to repeat (hit the network again). Example usage:
 
 ```java
@@ -93,7 +93,7 @@ Sometimes you want to use a middleware parser to go from json to pojo and then u
                 .open();
 ```
 
-####Top Level JSON Array
+#### Top Level JSON Array
 In some cases you may need to parse a top level JSONArray, in which case you can provide a TypeToken.
 ```java
 Store<List<Article>> Store = ParsingStoreBuilder.<BufferedSource, List<Article>>builder()
@@ -102,7 +102,7 @@ Store<List<Article>> Store = ParsingStoreBuilder.<BufferedSource, List<Article>>
                 .open();
 ```
 
-###Custom Memory Caching Policy
+### Custom Memory Caching Policy
 By default stores will cache up to 100 items for 24 hours using an expireAfterAccess policy.  You can pass in your own `Cache` instance to override the duration and type of caching policy.  The below example will cache 1 item forever allowing you to keep the memory footprint of the store lower
 ```java
 ParsingStoreBuilder.<BufferedSource,RedditData>builder()
@@ -115,7 +115,7 @@ ParsingStoreBuilder.<BufferedSource,RedditData>builder()
                 .open();
 ```
 
-###Subclassing Stores
+### Subclassing Stores
 There are times when you'd like to build a store with a few additional helper methods. Subclassing stores is your best bet. Based on what you pass into the constructor will denote how store is configured
 
 ```java
@@ -127,7 +127,7 @@ public class SampleStore extends RealStore<String, BarCode> {
 }
 ```
 
-###Disk Caching with FileSystemPersister
+### Disk Caching with FileSystemPersister
 If you want to enable disk caching the easiest way is to use the Source Persister by adding    
  compile 'com.nytimes.android:filesystem:VERSION' to your build.gradle
 
